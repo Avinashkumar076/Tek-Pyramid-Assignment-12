@@ -1,0 +1,165 @@
+import React, { useState } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react";
+
+const loginSchema = Yup.object({
+  email: Yup.string()
+    .email("Enter a valid email address")
+    .required("Email is required"),
+  password: Yup.string()
+    .min(6, "Password must be at least 6 characters")
+    .required("Password is required"),
+});
+
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/dashboard";
+
+  const [showPwd, setShowPwd] = useState(false);
+  const [apiError, setApiError] = useState("");
+
+  const formik = useFormik({
+    initialValues: { email: "", password: "" },
+    validationSchema: loginSchema,
+
+    onSubmit: async (values, { setSubmitting }) => {
+      setApiError("");
+      try {
+        const res = await fetch("http://localhost:8000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setApiError(
+            data?.message || "Invalid email or password. Please try again."
+          );
+          return;
+        }
+
+        const token = data.accessToken || data.token || "dummy-token";
+        login(token);
+        navigate(from, { replace: true });
+      } catch {
+        setApiError("Cannot reach the server. Please check your connection.");
+      } finally {
+        setSubmitting(false);
+      }
+    },
+  });
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white px-4">
+
+ 
+      <div className="w-full max-w-md p-8 rounded-3xl bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl">
+
+  
+        <div className="flex items-center gap-2 justify-center mb-6">
+          <span className="text-xl">⚡</span>
+          <span className="text-lg font-semibold">BroCode</span>
+        </div>
+
+      
+        <h1 className="text-2xl font-semibold text-center">
+          Welcome back
+        </h1>
+        <p className="text-sm text-gray-400 text-center mt-1 mb-6">
+          Sign in to your account to continue
+        </p>
+
+     
+        {apiError && (
+          <div className="flex items-center gap-2 bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-2 rounded-lg text-sm mb-4">
+            <AlertCircle className="w-4 h-4" />
+            {apiError}
+          </div>
+        )}
+
+        <form onSubmit={formik.handleSubmit} noValidate className="space-y-4">
+
+       
+          <div>
+            <label className="text-sm text-gray-300">Email</label>
+            <div className="mt-1 flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus-within:border-indigo-500">
+              <Mail className="w-4 h-4 text-gray-400" />
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="bg-transparent outline-none text-sm w-full"
+                {...formik.getFieldProps("email")}
+              />
+            </div>
+
+            {formik.touched.email && formik.errors.email && (
+              <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" />
+                {formik.errors.email}
+              </p>
+            )}
+          </div>
+
+         
+          <div>
+            <label className="text-sm text-gray-300">Password</label>
+            <div className="mt-1 flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 focus-within:border-indigo-500">
+              <Lock className="w-4 h-4 text-gray-400" />
+              <input
+                type={showPwd ? "text" : "password"}
+                placeholder="••••••••"
+                className="bg-transparent outline-none text-sm w-full"
+                {...formik.getFieldProps("password")}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPwd((v) => !v)}
+              >
+                {showPwd ? (
+                  <EyeOff className="w-4 h-4 text-gray-400" />
+                ) : (
+                  <Eye className="w-4 h-4 text-gray-400" />
+                )}
+              </button>
+            </div>
+
+            {formik.touched.password && formik.errors.password && (
+              <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" />
+                {formik.errors.password}
+              </p>
+            )}
+          </div>
+
+      
+          <button
+            type="submit"
+            disabled={formik.isSubmitting}
+            className="w-full py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 transition font-medium mt-2"
+          >
+            {formik.isSubmitting ? "Signing in..." : "Sign in"}
+          </button>
+        </form>
+
+   
+        <p className="text-sm text-gray-400 text-center mt-6">
+          Don't have an account?{" "}
+          <button
+            onClick={() => navigate("/register")}
+            className="text-indigo-400 hover:underline"
+          >
+            Create one
+          </button>
+        </p>
+      </div>
+    </div>
+  );
+}
+1

@@ -1,0 +1,75 @@
+{
+  "users": [
+    {
+      "email": "rahul123@gmail.com",
+      "password": "$2a$10$abc123hashedpasswordexample1",
+      "fullname": "Rahul Sharma",
+      "id": 1
+    },
+    {
+      "email": "neha.dev@gmail.com",
+      "password": "$2a$10$xyz456hashedpasswordexample2",
+      "fullname": "Neha Verma",
+      "id": 2
+    },
+    {
+      "email": "arjun.codes@gmail.com",
+      "password": "$2a$10$lmn789hashedpasswordexample3",
+      "fullname": "Arjun Singh",
+      "id": 3
+    },
+    {
+      "email": "mavuqyl@mailinator.com",
+      "password": "$2a$10$08HftcgkhbgAJmyPySNIAO7uqcLX0eNYWv2ZTbTi9g9h/oisEivxm",
+      "name": "Calvin Poole",
+      "id": 4
+    },
+    {
+      "email": "hemobysys@mailinator.com",
+      "password": "$2a$10$u7l78/5xCRe9ajG.unKvguPKoWwcurLUoxXhgt3Wko5J7hvWklI7m",
+      "name": "Mannix Blevins",
+      "id": 5
+    },
+    {
+      "email": "nugewe@mailinator.com",
+      "password": "$2a$10$AVh.FkMyA2Ljf2k31bvD2.5i7eB4ifl7CoiBi2.NdJ0Kn2xzMJdVa",
+      "name": "Martina Holt",
+      "id": 6
+    },
+    {
+      "email": "xyriqus@mailinator.com",
+      "password": "$2a$10$W6ayQiDBorUc06QxroFBB.v3/7DNq3WQNHfQV/eRsCNhRoxBMDu1y",
+      "name": "Asher Hawkins",
+      "id": 7
+    },
+    {
+      "email": "cequsyj@mailinator.com",
+      "password": "$2a$10$WI36vwws3VmUKwEwyuqO0.vKU5IBLQ7oijNxJmmfrBmjJuBKhm/MK",
+      "name": "Zeus Burt",
+      "id": 8
+    },
+    {
+      "email": "gepi@mailinator.com",
+      "password": "$2a$10$269lzoiFLLMn83.BvxXdsuU7qzZG6E41GQgtg5EN.fu/Yfp9wQBqm",
+      "name": "Brynn Cabrera",
+      "id": 9
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "title": "Getting Started with Node.js",
+      "userId": "1"
+    },
+    {
+      "id": "2",
+      "title": "React Hooks Explained",
+      "userId": "2"
+    },
+    {
+      "id": "3",
+      "title": "MongoDB Basics",
+      "userId": "3"
+    }
+  ]
+}
